@@ -8,12 +8,22 @@ def load(path):
 
 
 def clean(rows):
+    seen = set()
     good = []
     for row in rows:
-        # TODO 1: strip spaces from every value
-        # TODO 2: make the label lowercase
-        # TODO 3: skip empty messages and unknown labels
-        # TODO 4: skip duplicates (hint: a set called seen)
+        # 1: strip spaces from every value
+        row = {key: value.strip() for key, value in row.items()}
+        # 2: make the label lowercase
+        row["label"] = row["label"].lower()
+        # 3: skip empty messages and unknown labels
+        if not row["message"]:
+            continue
+        if row["label"] not in ("scam", "legit"):
+            continue
+        # 4: skip duplicates
+        if row["message"].lower() in seen:
+            continue
+        seen.add(row["message"].lower())
         good.append(row)
     return good
 
