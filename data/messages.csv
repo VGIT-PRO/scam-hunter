@@ -1,0 +1,25 @@
+id,sender,message,link,label
+1,Parcelo,"URGENT: your parcel is on hold. Pay a small fee today.",parcelo-pay.example,scam
+2,Mia (Team),"Can you review my slides before lunch?",,legit
+3,Lucky Draw,"You won a prize! Send your address to claim it.",lucky-draw.example,SCAM
+4,IT Helpdesk,"  Planned maintenance tonight, 22:00 to 23:00. No action needed.",python.org,legit
+5,Bank Nordia,"Your account is suspended. Verify your details now.",nordia-check.example, scam
+6,Jonas,"Coffee and feedback at 3 pm?",,legit
+7,CEO,"I am in a meeting. Buy five gift card codes immediately.",,Scam
+3,Lucky Draw,"You won a prize! Send your address to claim it.",lucky-draw.example,scam
+8,HR,"The new holiday calendar is online.",python.org,Legit
+9,Streamly,"Payment failed. Verify your password or lose access.",streamly-help.example,scam
+10,Unknown,,,scam
+11,Dentist,"Reminder: your appointment is on Tuesday at 9.",,legit
+12,Sara,"We won the client pitch! Cake in the kitchen.",,LEGIT 
+13,Tax Office,"A refund is waiting. Pay the processing fee to release it.",refund-desk.example,scam
+14,GitHub,"Your pull request was merged.",github.com,legit
+2,Mia (Team),"can you review my slides before lunch? ",,legit
+15,Mum?,"Hi, this is my new number. Can you send me money today?",,scam
+16,Facilities,"URGENT: water leak on floor 2, please use the other stairs.",,legit
+17,Crypto Coach,"Double your savings in one week. Guaranteed.",example.com,scam
+18,Canteen,"Coffee machine is fixed again. Prize for the best latte art!",,legit
+19,Recruiter,"Earn 400 a day from home. Pay the starter fee immediately.",easy-jobs.example,scam
+20,Library,"Your book is due on Friday.",,???
+21,Ben,"The build is green, we can ship.",github.com,legit
+22,Prize Team,"Final notice: verify your identity to get your prize.",final-notice.example,scam
