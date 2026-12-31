@@ -1,5 +1,6 @@
 """Scam Hunter - your file. Run it with:  python detector.py"""
 import csv
+import re
 
 
 def load(path):
@@ -28,6 +29,32 @@ def clean(rows):
     return good
 
 
+SIGNALS = {
+    "urgent": 2, "immediately": 2, "verify": 2, "suspended": 2,
+    "won": 2, "prize": 2, "fee": 2, "gift card": 3, "password": 1,
+}
+LIMIT = 3
+
+
+def score(message):
+    text = message.lower()
+    return sum(pts for word, pts in SIGNALS.items()
+               if re.search(rf"\b{re.escape(word)}\b", text))
+
+
+def predict(message):
+    return "scam" if score(message) >= LIMIT else "legit"
+
+
+def evaluate(rows):
+    wrong = [r for r in rows if predict(r["message"]) != r["label"]]
+    return len(rows) - len(wrong), wrong
+
+
 if __name__ == "__main__":
-    raw = load("data/messages.csv")
-    print(len(raw), "raw rows ->", len(clean(raw)), "clean rows")
+    rows = clean(load("data/messages.csv"))
+    right, wrong = evaluate(rows)
+    print(f"{right} of {len(rows)} correct")
+    for r in wrong:
+        print(f"  missed: [{r['label']}] {r['message']}")
+        
