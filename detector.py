@@ -32,6 +32,8 @@ def clean(rows):
 SIGNALS = {
     "urgent": 2, "immediately": 2, "verify": 2, "suspended": 2,
     "won": 2, "prize": 2, "fee": 2, "gift card": 3, "password": 1,
+    "refund": 1, "new number": 2, "money": 1,
+    "guaranteed": 2, "double": 1,
 }
 LIMIT = 3
 
